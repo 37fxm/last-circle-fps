@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#09110f">
+  <meta name="description" content="最后圈 LAST CIRCLE：一款原创的浏览器大逃杀第一人称射击试玩。无需下载，空降孤岛、搜集补给、穿越毒圈，在 48 人战场中活到最后。">
+  <meta property="og:title" content="最后圈 LAST CIRCLE — 浏览器大逃杀 FPS">
+  <meta property="og:description" content="从天而降，活到最后。无需下载，打开浏览器一键开战。">
+  <meta property="og:type" content="website">
+  <title>最后圈 LAST CIRCLE — 浏览器大逃杀 FPS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/barlow-condensed-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="17.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="83 27" stroke-linecap="round" transform="rotate(-48 24 24)"/>
+      <path d="M24 7.5 29.2 22 24 19.8 18.8 22Z" fill="#ffb648"/>
+      <circle cx="24" cy="25" r="3.2" fill="#ffb648"/>
+      <path d="M24 30v10M12 24h5M31 24h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-.6 5.5.1 8 1.8 2.5-1.7 5.2-2.4 8-1.8v13c-2.8-.6-5.5.1-8 1.8-2.5-1.7-5.2-2.4-8-1.8Zm8 1.8v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4Zm12-1.2c1.4 1.8 1.4 5.6 0 7.4m2.6-10.5c3.3 3.7 3.3 10 0 13.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4Zm12.5.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6Zm-3.2 8.7 2.4 2.4 4-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-med" viewBox="0 0 24 24"><path d="M8.5 4.5h7v4h4v7h-4v4h-7v-4h-4v-7h4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2Zm0 6v5.5m0 2.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5.3l3.3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-rifle" viewBox="0 0 320 96">
+      <g fill="currentColor">
+        <rect x="20" y="31" width="26" height="13" rx="2"/><rect x="44" y="35" width="86" height="6"/>
+        <path d="M74 28h8l2 13H72Z"/><path d="M60 42h82l4 12-8 8H68l-10-8Z"/>
+        <path d="M136 34h76l11 7v13l-10 8h-75l-7-9V41Z"/>
+        <path d="M134 46h36l-1 14-13 8-9 25h-25l12-25-6-7Z"/>
+        <path d="M170 54h27l-11 26h-26Z"/>
+        <path d="M208 37h55l12 14v18h-22l-8 23h-25l11-30-8-8h-20Z"/>
+        <rect x="273" y="44" width="9" height="42" rx="2"/>
+        <rect x="139" y="28" width="86" height="6" rx="1"/>
+        <path d="M158 11h40v8h-5v8h-30v-8h-5Zm7 0v16h26V11Z" fill-rule="evenodd"/>
+        <path d="M130 53h32v3h-20l-5 14h-3v-12h-4Z"/>
+        <rect x="56" y="55" width="43" height="4" rx="1" opacity=".45"/>
+        <rect x="104" y="55" width="22" height="4" rx="1" opacity=".45"/>
+      </g>
+      <g fill="#ffb648"><rect x="147" y="19" width="4" height="4" rx="2"/><rect x="125" y="39" width="22" height="3" rx="1"/><rect x="24" y="34" width="3" height="7"/></g>
+    </symbol>
+    <symbol id="i-sniper" viewBox="0 0 380 96">
+      <g fill="currentColor">
+        <rect x="14" y="39" width="24" height="11" rx="2"/><rect x="36" y="42" width="176" height="5"/>
+        <path d="M78 43h82l8 8-10 11H86L74 54Z"/><rect x="42" y="35" width="6" height="11" rx="1"/>
+        <path d="M160 36h66l8 8v16l-9 8h-63l-5-10V45Z"/>
+        <path d="M152 55h33v17l-7 8h-26l-9 12h-21l14-24Z"/>
+        <path d="M185 50h30l-10 22h-26Z"/>
+        <path d="M218 39h42l18 11 39 3v25h-26l-17 15h-31l12-28-13-12h-23Z"/>
+        <path d="M295 54h40l5 18-5 8h-39l-5-8Z" opacity=".82"/>
+        <rect x="321" y="54" width="10" height="25" rx="2"/>
+        <path d="M136 27h84v11h-84Z"/><path d="M126 23h14v19h-14Zm102-7h14v22h-14Z" opacity=".85"/>
+        <path d="M140 38h8v8h-8Zm60 4h20v6h-20Z"/>
+        <path d="M224 42h88v20h-88Z" opacity=".0"/>
+        <path d="M172 54h38v3h-20l-3 13h-3l1-13h-9v10h-3Z"/>
+        <rect x="196" y="22" width="27" height="11" rx="3"/><rect x="308" y="18" width="24" height="11" rx="3"/>
+        <path d="M246 31h10v9h-10Zm-31 22h10v8h-10Z"/>
+        <rect x="228" y="45" width="58" height="7" opacity=".4"/>
+      </g>
+      <g fill="#ffb648"><circle cx="15" cy="42" r="2"/><rect x="250" y="26" width="20" height="3" rx="1"/><rect x="147" y="62" width="17" height="3" rx="1"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2.2" opacity=".8"><path d="M228 78 208 93M256 78l20 15" stroke-linecap="round"/></g>
+    </symbol>
+    <symbol id="i-crate" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5Zm0 0L12 12l8.5-4.5M12 12v9M7.6 5.3l8.6 4.6v4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div id="app" data-state="loading">
+    <canvas id="game-canvas" aria-label="最后圈 3D 游戏画面"></canvas>
+
+    <!-- Full-screen feedback layers -->
+    <div class="screen-fx" aria-hidden="true">
+      <div class="fx-vignette"></div>
+      <div class="fx-storm" id="fx-storm"></div>
+      <div class="fx-damage" id="fx-damage"></div>
+      <div class="fx-heal" id="fx-heal"></div>
+      <div class="fx-muzzle" id="fx-muzzle"></div>
+      <div class="fx-grain"></div>
+    </div>
+    <div id="damage-direction" class="damage-direction" aria-hidden="true"></div>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hud" aria-hidden="true">
+      <div class="hud-top-left">
+        <div class="hud-brand">
+          <svg><use href="#i-logo"/></svg>
+          <div><strong>最后圈</strong><span>LAST CIRCLE</span></div>
+          <em>孤狼行动</em>
+        </div>
+        <div class="hud-stats">
+          <div class="stat stat-alive">
+            <span class="stat-label">存活 <small>ALIVE</small></span>
+            <strong id="hud-alive">48</strong>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat">
+            <span class="stat-label">淘汰 <small>KILLS</small></span>
+            <strong id="hud-kills">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="compass" id="compass">
+        <div class="compass-mask"><div class="compass-track" id="compass-track"></div></div>
+        <div class="compass-caret"></div>
+        <div class="compass-bearing" id="compass-bearing">000°</div>
+      </div>
+
+      <div class="hud-minimap">
+        <div class="minimap-head">
+          <span class="phase-pill"><i></i><span id="hud-phase-label">阶段 01</span></span>
+          <span class="zone-timer"><svg><use href="#i-clock"/></svg><span id="hud-zone-timer">00:24</span></span>
+        </div>
+        <div class="minimap-wrap">
+          <canvas id="minimap" width="440" height="440"></canvas>
+          <div class="minimap-scanlines"></div>
+          <span class="map-north">N</span>
+          <span class="map-scale">50 M</span>
+        </div>
+        <div class="minimap-foot">
+          <span class="zone-status"><i id="zone-status-dot"></i><span id="hud-zone-status">安全区等待收缩</span></span>
+          <span>晨雾岛 · 07</span>
+        </div>
+      </div>
+
+      <div id="killfeed" class="kill-feed"></div>
+
+      <div id="zone-warning" class="zone-warning combat-only">
+        <svg><use href="#i-alert"/></svg>
+        <div><strong>毒圈正在侵蚀</strong><small>立即进入安全区 · 持续损失生命值</small></div>
+      </div>
+
+      <div id="drop-hud" class="drop-hud">
+        <div class="drop-copy">
+          <span class="drop-kicker">AIRBORNE <b>//</b> 空中部署</span>
+          <h2>正在空降 <em id="drop-zone-name">松林营地</em></h2>
+          <p>调整呼吸，准备落地搜集补给</p>
+        </div>
+        <div class="altimeter">
+          <span>ALT</span>
+          <strong id="drop-alt">048</strong>
+          <small>M</small>
+        </div>
+        <div class="drop-progress"><i id="drop-progress-fill"></i></div>
+        <div class="drop-meta"><span>坐标 07 · 晨雾岛</span><span id="drop-status">自由落体</span></div>
+      </div>
+
+      <div id="crosshair" class="crosshair combat-only">
+        <i class="ch ch-top"></i>
+        <i class="ch ch-bottom"></i>
+        <i class="ch ch-left"></i>
+        <i class="ch ch-right"></i>
+        <i class="ch-dot"></i>
+      </div>
+      <div id="hitmarker" class="hitmarker"><i></i><i></i><i></i><i></i></div>
+      <div id="ads-dot" class="ads-dot"></div>
+      <div id="action-status" class="action-status combat-only">
+        <span class="action-ring" id="action-ring"></span>
+        <div><strong id="action-title">换弹中</strong><small id="action-sub">RELOADING</small></div>
+      </div>
+      <div id="interaction-prompt" class="interaction-prompt">
+        <kbd>F</kbd>
+        <div><strong id="interaction-title">打开补给箱</strong><small id="interaction-sub">SUPPLY CACHE</small></div>
+      </div>
+      <div id="banner" class="banner">
+        <span class="banner-kicker" id="banner-kicker"></span>
+        <h2 id="banner-title"></h2>
+        <p id="banner-sub"></p>
+      </div>
+      <div id="toasts" class="toasts" aria-live="polite"></div>
+      <div id="damage-numbers" class="damage-numbers"></div>
+
+      <div class="field-tips">
+        <div class="tips-title"><span>作战提示</span><small>FIELD NOTES</small></div>
+        <ul id="tips-list">
+          <li><kbd>WASD</kbd> 移动 <i></i> <kbd>Shift</kbd> 冲刺</li>
+          <li><kbd>左键</kbd> 开火 <i></i> <kbd>右键</kbd> 瞄准</li>
+          <li><kbd>R</kbd> 换弹 <i></i> <kbd>M</kbd> 战术地图</li>
+        </ul>
+      </div>
+
+      <div class="vitals">
+        <div class="vitals-meta">
+          <span class="player-tag"><i></i> 孤狼_01</span>
+          <span class="armor-tag"><svg><use href="#i-shield"/></svg> 二级防弹衣 <b>减伤 25%</b></span>
+          <span class="med-tag"><kbd>H</kbd> 急救包 <b id="hud-medkits">×2</b></span>
+        </div>
+        <div class="health-bar" id="health-bar">
+          <div class="health-lag" id="health-lag"></div>
+          <div class="health-fill" id="health-fill"></div>
+          <div class="health-ticks"><i></i><i></i><i></i><i></i></div>
+          <span class="health-label">HP</span>
+          <span class="health-num" id="health-num">100</span>
+        </div>
+      </div>
+
+      <div class="weapon-panel" id="weapon-panel">
+        <div class="weapon-slots">
+          <span class="slot is-active" data-slot="ar"><kbd>1</kbd> R-7 <small>突击步枪</small></span>
+          <span class="slot" data-slot="sniper"><kbd>2</kbd> K-98 <small>射手步枪</small></span>
+        </div>
+        <div class="weapon-main">
+          <div class="weapon-art">
+            <svg class="art-ar"><use href="#i-rifle"/></svg>
+            <svg class="art-sniper"><use href="#i-sniper"/></svg>
+          </div>
+          <div class="weapon-info">
+            <span class="weapon-class" id="weapon-class">突击步枪 <i>/</i> 全自动</span>
+            <h2 id="weapon-name">R-7 突击步枪</h2>
+            <span class="weapon-en" id="weapon-en">R-7 CARBINE</span>
+          </div>
+          <div class="ammo">
+            <strong id="ammo-mag">30</strong>
+            <span class="ammo-slash">/</span>
+            <span id="ammo-reserve">120</span>
+          </div>
+        </div>
+        <div class="weapon-foot">
+          <span class="ammo-type" id="weapon-ammo-label">5.56 MM</span>
+          <span class="attachment"><i></i><span id="weapon-sight">全息红点</span></span>
+          <span class="attachment"><i></i>战术枪带</span>
+          <span class="reload-hint"><kbd>R</kbd> 换弹</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sniper scope overlay -->
+    <div id="scope-overlay" class="scope-overlay" aria-hidden="true">
+      <div class="scope-reticle">
+        <i class="sr-line sr-h"></i>
+        <i class="sr-line sr-v"></i>
+        <i class="sr-thick sr-left"></i>
+        <i class="sr-thick sr-right"></i>
+        <i class="sr-thick sr-down"></i>
+        <i class="sr-dot"></i>
+        <i class="sr-range r1"></i><i class="sr-range r2"></i><i class="sr-range r3"></i><i class="sr-range r4"></i>
+        <i class="sr-side l1"></i><i class="sr-side l2"></i><i class="sr-side rr1"></i><i class="sr-side rr2"></i>
+      </div>
+      <div class="scope-hud scope-hud-left"><span>K-98</span><small>4× OPTIC · 7.62</small></div>
+      <div class="scope-hud scope-hud-right"><span>100 M</span><small>ZEROED</small></div>
+    </div>
+
+    <!-- Expandable tactical map -->
+    <div id="big-map" class="big-map" aria-hidden="true">
+      <div class="big-map-panel">
+        <header>
+          <div>
+            <span class="eyebrow">TACTICAL OVERVIEW <i>//</i> M</span>
+            <h3>晨雾岛 · 战术地图</h3>
+          </div>
+          <div class="map-legend">
+            <span><i class="lg-player"></i>你的位置</span>
+            <span><i class="lg-next"></i>下一个安全区</span>
+            <span><i class="lg-blue"></i>当前毒圈边界</span>
+            <span><i class="lg-crate"></i>补给箱</span>
+          </div>
+        </header>
+        <div class="big-map-stage"><canvas id="big-map-canvas" width="1000" height="1000"></canvas></div>
+        <footer><span>白色虚线为下一个安全区，提前转移并留意缩圈倒计时。</span><span><kbd>M</kbd> 关闭地图</span></footer>
+      </div>
+    </div>
+
+    <!-- Main menu -->
+    <section id="menu" class="screen menu is-active" aria-label="主菜单">
+      <header class="menu-nav">
+        <div class="brand">
+          <svg class="brand-mark"><use href="#i-logo"/></svg>
+          <div class="brand-word"><strong>LAST CIRCLE</strong><span>最后圈 · 战术竞技</span></div>
+        </div>
+        <div class="menu-nav-right">
+          <span class="build-tag"><i></i> BROWSER DEMO <b>V0.1</b></span>
+          <button class="icon-btn" id="btn-sound-menu" type="button" aria-label="静音或恢复声音" title="声音开关">
+            <svg class="icon-sound-on"><use href="#i-sound"/></svg>
+            <svg class="icon-sound-off"><use href="#i-mute"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="menu-content">
+        <div class="hero">
+          <div class="hero-kicker">
+            <span class="kicker-index">OP. 01</span>
+            <span class="kicker-rule"></span>
+            <span>网页大逃杀 · 孤狼行动</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="hero-title-cn">最后圈</span>
+            <span class="hero-title-en"><i>LAST</i> CIRCLE</span>
+          </h1>
+          <p class="hero-tagline">从天而降，<em>活到最后。</em></p>
+          <p class="hero-desc">原创网页大逃杀 FPS 试玩。空降孤岛、搜集补给、穿越毒圈，在 48 名参赛者中杀出重围。无需下载，打开浏览器即刻开战。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-hero" id="btn-start" type="button">
+              <span class="btn-play"><svg><use href="#i-play"/></svg></span>
+              <span class="btn-label"><strong>开始空降</strong><small>SOLO · 一键进入战场</small></span>
+              <svg class="btn-arrow"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="btn btn-ghost btn-hero" id="btn-guide" type="button">
+              <svg><use href="#i-book"/></svg><span>作战指南</span>
+            </button>
+          </div>
+          <div class="hero-meta">
+            <div><strong>48</strong><span>参赛者</span></div>
+            <i></i>
+            <div><strong>06</strong><span>战术区域</span></div>
+            <i></i>
+            <div><strong>360°</strong><span>立体孤岛</span></div>
+            <i></i>
+            <div><strong>0</strong><span>下载安装</span></div>
+          </div>
+        </div>
+
+        <aside class="drop-card">
+          <div class="drop-card-top"><span><i></i> LIVE MISSION</span><span>#LC-07-112</span></div>
+          <div class="drop-radar">
+            <div class="radar-ring ring-a"></div>
+            <div class="radar-ring ring-b"></div>
+            <div class="radar-ring ring-c"></div>
+            <div class="radar-sweep"></div>
+            <div class="radar-core"><small>当前战区</small><strong>晨雾岛</strong><span>MISTVEIL ISLE</span></div>
+            <i class="radar-blip b1"></i><i class="radar-blip b2"></i><i class="radar-blip b3"></i><i class="radar-blip b4"></i>
+          </div>
+          <div class="drop-card-stats">
+            <div><span>作战模式</span><strong>孤狼 / SOLO</strong></div>
+            <div><span>场上对手</span><strong>47 名掠夺者</strong></div>
+            <div><span>胜利条件</span><strong>存活至最后</strong></div>
+          </div>
+          <div class="drop-card-foot"><span>鼠标锁定</span>开始后请允许浏览器锁定鼠标</div>
+        </aside>
+      </div>
+
+      <footer class="menu-footer">
+        <div class="feature-strip">
+          <div class="feature"><span>01</span><p><strong>极速空降</strong><small>第一人称切入孤岛战场</small></p></div>
+          <div class="feature"><span>02</span><p><strong>搜刮补给</strong><small>双武器切换 · 急救包 · 弹药</small></p></div>
+          <div class="feature"><span>03</span><p><strong>生存登顶</strong><small>动态毒圈 · 16 名 AI 对手</small></p></div>
+        </div>
+        <div class="menu-keys">
+          <span><kbd>WASD</kbd> 移动</span>
+          <span><kbd>鼠标</kbd> 视角</span>
+          <span><kbd>左键</kbd> 开火</span>
+          <span><kbd>右键</kbd> 瞄准</span>
+          <span class="mobile-hint">推荐使用电脑键鼠游玩</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Briefing dialog -->
+    <div id="briefing" class="modal" role="dialog" aria-modal="true" aria-labelledby="briefing-title" aria-hidden="true">
+      <div class="modal-backdrop" data-close="briefing"></div>
+      <div class="modal-card briefing-card">
+        <button class="modal-close" type="button" data-close="briefing" aria-label="关闭作战指南"><svg><use href="#i-close"/></svg></button>
+        <div class="modal-head">
+          <span class="eyebrow">FIELD MANUAL <i>//</i> 作战指南</span>
+          <h2 id="briefing-title">欢迎来到<em>最后圈</em></h2>
+          <p>这是一场只有一条命的孤岛生存战。熟悉下面几件事，你就能立刻投入战斗。</p>
+        </div>
+        <div class="briefing-flow">
+          <div><span>01</span><p><strong>落地松林营地</strong><small>自动空降，身旁就有补给箱与两栋可进入的木屋。</small></p></div>
+          <div><span>02</span><p><strong>搜刮并武装</strong><small>靠近补给箱按 F，获得弹药与急救包。按 1 / 2 切换步枪与狙击枪。</small></p></div>
+          <div><span>03</span><p><strong>进圈，活到最后</strong><small>白圈是下一个安全区，蓝墙外会持续掉血。淘汰全部对手即可获胜。</small></p></div>
+        </div>
+        <div class="controls-grid">
+          <div><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><p><strong>移动</strong><small>相对视角方向移动</small></p></div>
+          <div><span class="keys"><kbd>鼠标</kbd></span><p><strong>环顾瞄准</strong><small>移动鼠标转动视角</small></p></div>
+          <div><span class="keys"><kbd>左键</kbd></span><p><strong>开火</strong><small>步枪全自动，狙击枪单发</small></p></div>
+          <div><span class="keys"><kbd>右键</kbd></span><p><strong>机瞄 / 开镜</strong><small>K-98 可进入 4 倍光学镜</small></p></div>
+          <div><span class="keys"><kbd>Shift</kbd><kbd>Space</kbd></span><p><strong>冲刺 / 跳跃</strong><small>冲刺时武器会压低</small></p></div>
+          <div><span class="keys"><kbd>Ctrl</kbd><kbd>C</kbd></span><p><strong>蹲下 / 切换蹲姿</strong><small>降低后坐力并提高精度</small></p></div>
+          <div><span class="keys"><kbd>R</kbd></span><p><strong>换弹</strong><small>打空弹匣前记得找掩体</small></p></div>
+          <div><span class="keys"><kbd>H</kbd></span><p><strong>使用急救包</strong><small>恢复 60 生命，期间保持静止</small></p></div>
+          <div><span class="keys"><kbd>F</kbd></span><p><strong>打开补给箱</strong><small>弹药、急救包，还可能有惊喜</small></p></div>
+          <div><span class="keys"><kbd>1</kbd><kbd>2</kbd><kbd>滚轮</kbd></span><p><strong>切换武器</strong><small>远距离试试 K-98 狙击枪</small></p></div>
+          <div><span class="keys"><kbd>M</kbd></span><p><strong>战术地图</strong><small>查看安全区、毒圈和补给</small></p></div>
+          <div><span class="keys"><kbd>Esc</kbd></span><p><strong>暂停 / 释放鼠标</strong><small>可调整灵敏度与音量</small></p></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="button" id="btn-briefing-close"><span>了解，准备出发</span><svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause dialog -->
+    <div id="pause" class="modal pause-modal" role="dialog" aria-modal="true" aria-labelledby="pause-title" aria-hidden="true">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card pause-card">
+        <div class="pause-left">
+          <span class="eyebrow">OPERATION PAUSED <i>//</i> 暂停</span>
+          <h2 id="pause-title">行动暂停</h2>
+          <p>战场已冻结。你可以调整设置，准备好后继续空降行动。</p>
+          <div class="pause-stats">
+            <div><span>存活人数</span><strong id="pause-alive">48</strong></div>
+            <div><span>当前淘汰</span><strong id="pause-kills">0</strong></div>
+            <div><span>行动时间</span><strong id="pause-time">00:00</strong></div>
+          </div>
+          <div class="pause-actions">
+            <button class="btn btn-primary" type="button" id="btn-resume"><span class="btn-play"><svg><use href="#i-play"/></svg></span><span>继续行动</span><svg class="btn-arrow"><use href="#i-arrow"/></svg></button>
+            <div class="pause-secondary">
+              <button class="btn btn-ghost" type="button" id="btn-restart-pause">重新部署</button>
+              <button class="btn btn-ghost" type="button" id="btn-lobby-pause">返回大厅</button>
+            </div>
+          </div>
+        </div>
+        <div class="pause-right">
+          <div class="settings-block">
+            <h3>操作设置 <small>SETTINGS</small></h3>
+            <label class="setting-row" for="set-sens"><span><strong>鼠标灵敏度</strong><small>鼠标瞄准的转动速度</small></span><output id="sens-value">1.00</output></label>
+            <input class="slider" id="set-sens" type="range" min="0.4" max="2.2" step="0.05" value="1">
+            <label class="setting-row" for="set-volume"><span><strong>主音量</strong><small>枪声、脚步与环境音</small></span><output id="volume-value">68%</output></label>
+            <input class="slider" id="set-volume" type="range" min="0" max="100" step="1" value="68">
+            <button class="sound-row" id="btn-sound-pause" type="button"><span><svg class="icon-sound-on"><use href="#i-sound"/></svg><svg class="icon-sound-off"><use href="#i-mute"/></svg></span><strong id="sound-state-label">声音已开启</strong><small>点击切换静音</small></button>
+          </div>
+          <div class="pause-help">
+            <h3>快速键位 <small>CONTROLS</small></h3>
+            <div class="quick-keys">
+              <span><kbd>WASD</kbd> 移动</span><span><kbd>Shift</kbd> 冲刺</span><span><kbd>Space</kbd> 跳跃</span><span><kbd>Ctrl / C</kbd> 蹲下</span>
+              <span><kbd>左键</kbd> 开火</span><span><kbd>右键</kbd> 瞄准</span><span><kbd>R</kbd> 换弹</span><span><kbd>H</kbd> 急救包</span>
+              <span><kbd>1 / 2</kbd> 切换武器</span><span><kbd>F</kbd> 打开补给</span><span><kbd>M</kbd> 地图</span><span><kbd>Esc</kbd> 暂停</span>
+            </div>
+          </div>
+          <p class="pause-tip"><b>提示</b> 点击“继续行动”后，浏览器会再次锁定鼠标。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result screen -->
+    <section id="result" class="screen result" aria-labelledby="result-title">
+      <div class="result-rays" aria-hidden="true"></div>
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+      <div class="result-inner">
+        <span class="eyebrow result-eyebrow" id="result-eyebrow">MATCH COMPLETE <i>//</i> 战局结算</span>
+        <div class="result-rank"><span>#</span><strong id="result-rank">12</strong><small id="result-total">/ 48</small></div>
+        <div class="result-title-wrap">
+          <span class="result-tag" id="result-tag">奋战到底</span>
+          <h1 id="result-title">止步于此</h1>
+          <p id="result-sub">下一次，把最后的圈留给自己。</p>
+        </div>
+        <div class="result-stats">
+          <div><svg><use href="#i-target"/></svg><span>淘汰数</span><strong id="result-kills">0</strong><small>KILLS</small></div>
+          <div><svg><use href="#i-logo"/></svg><span>造成伤害</span><strong id="result-damage">0</strong><small>DAMAGE</small></div>
+          <div><svg><use href="#i-target"/></svg><span>命中率</span><strong id="result-accuracy">0%</strong><small>ACCURACY</small></div>
+          <div><svg><use href="#i-clock"/></svg><span>生存时间</span><strong id="result-time">00:00</strong><small>SURVIVED</small></div>
+          <div><svg><use href="#i-shield"/></svg><span>本局评级</span><strong id="result-grade">B</strong><small>RATING</small></div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-primary btn-hero" id="btn-again" type="button">
+            <span class="btn-play"><svg><use href="#i-play"/></svg></span>
+            <span class="btn-label"><strong>再来一局</strong><small>重新空降 · 新战局</small></span>
+            <svg class="btn-arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="btn btn-ghost btn-hero" id="btn-lobby-result" type="button"><span>返回大厅</span></button>
+        </div>
+        <p class="result-footnote" id="result-footnote">最后圈 · 网页大逃杀试玩 · 每一局都是新的开始</p>
+      </div>
+    </section>
+
+    <!-- Loading screen -->
+    <div id="loader" class="loader">
+      <div class="loader-inner">
+        <div class="loader-mark">
+          <svg><use href="#i-logo"/></svg>
+          <i></i>
+        </div>
+        <strong>最后圈 <em>LAST CIRCLE</em></strong>
+        <span id="loader-text">正在接入战场</span>
+        <div class="loader-bar"><i id="loader-fill"></i></div>
+        <small>LOADING OPERATION <b>//</b> ISLE 07</small>
+      </div>
+    </div>
+
+    <!-- Fatal error fallback -->
+    <div id="fatal" class="fatal" role="alert">
+      <div>
+        <svg><use href="#i-logo"/></svg>
+        <h2>无法进入战场</h2>
+        <p id="fatal-message">你的浏览器似乎未启用 WebGL。请使用最新版 Chrome 或 Edge，并开启硬件加速后重试。</p>
+        <button class="btn btn-primary" type="button" onclick="location.reload()">重新加载</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+  <noscript><div class="noscript">《最后圈》需要启用 JavaScript 才能运行，请在浏览器设置中允许 JavaScript 后刷新页面。</div></noscript>
+</body>
+</html>

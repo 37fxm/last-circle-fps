@@ -1,0 +1,72 @@
+[
+  {
+    "family": "Barlow",
+    "style": "normal",
+    "weight": "400",
+    "slug": "barlow-400-normal.woff2",
+    "bytes": 22196
+  },
+  {
+    "family": "Barlow",
+    "style": "normal",
+    "weight": "500",
+    "slug": "barlow-500-normal.woff2",
+    "bytes": 22008
+  },
+  {
+    "family": "Barlow",
+    "style": "normal",
+    "weight": "600",
+    "slug": "barlow-600-normal.woff2",
+    "bytes": 22772
+  },
+  {
+    "family": "Barlow",
+    "style": "normal",
+    "weight": "700",
+    "slug": "barlow-700-normal.woff2",
+    "bytes": 22788
+  },
+  {
+    "family": "Barlow Condensed",
+    "style": "italic",
+    "weight": "800",
+    "slug": "barlow-condensed-800-italic.woff2",
+    "bytes": 23780
+  },
+  {
+    "family": "Barlow Condensed",
+    "style": "normal",
+    "weight": "500",
+    "slug": "barlow-condensed-500-normal.woff2",
+    "bytes": 21424
+  },
+  {
+    "family": "Barlow Condensed",
+    "style": "normal",
+    "weight": "600",
+    "slug": "barlow-condensed-600-normal.woff2",
+    "bytes": 22308
+  },
+  {
+    "family": "Barlow Condensed",
+    "style": "normal",
+    "weight": "700",
+    "slug": "barlow-condensed-700-normal.woff2",
+    "bytes": 22444
+  },
+  {
+    "family": "Barlow Condensed",
+    "style": "normal",
+    "weight": "800",
+    "slug": "barlow-condensed-800-normal.woff2",
+    "bytes": 22464
+  },
+  {
+    "family": "Barlow Condensed",
+    "style": "normal",
+    "weight": "900",
+    "slug": "barlow-condensed-900-normal.woff2",
+    "bytes": 21968
+  }
+]
